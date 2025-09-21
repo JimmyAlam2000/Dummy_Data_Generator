@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Generator</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 6px;
+        }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+<h1>Employee Generator</h1>
+<button id="generateBtn">Generate Data</button>
+<h2>Generated Employees</h2>
+<table id="employeeTable">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Salary</th>
+        <th>Language</th>
+        <th>City</th>
+        <th>Is Manager</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+    const btn = document.getElementById("generateBtn");
+    const tbody = document.querySelector("#employeeTable tbody");
+
+    btn.addEventListener("click", async () => {
+        try {
+            const res = await fetch("/generate-data", { method: "POST" });
+            const data = await res.json();
+
+            // Clear existing table rows
+            tbody.innerHTML = "";
+
+            // Populate table with new employees
+            data.data.forEach(emp => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                        <td>${emp.name}</td>
+                        <td>${emp.salary}</td>
+                        <td>${emp.language}</td>
+                        <td>${emp.city}</td>
+                        <td>${emp.isManager}</td>
+                    `;
+                tbody.appendChild(row);
+            });
+
+            alert("✅ 10 employees generated and added to MongoDB!");
+        } catch (err) {
+            console.error(err);
+            alert("❌ Something went wrong!");
+        }
+    });
+</script>
+</body>
+</html>
